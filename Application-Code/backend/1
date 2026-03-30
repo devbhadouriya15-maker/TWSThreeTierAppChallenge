@@ -1,0 +1,23 @@
+FROM node:15-alpine AS builder
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm install
+
+COPY . .
+
+# Stage2
+
+FROM node:15-slim
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm install --omit=dev
+
+COPY --from=builder /app ./
+
+EXPOSE 8080
+
+CMD ["node", "index.js"]

@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-deployment
+  namespace: three-tier
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      containers:
+        - name:  backend
+          image: 651041285390.dkr.ecr.ap-south-1.amazonaws.com/three-tier-backend:latest
+          ports:
+            - containerPort: 3500
+          env:
+           - name:  MONGO_CONN_STR
+             valueFrom:
+               secretKeyRef:
+                 name: backend-secret
+                 key:  MONGO_CONN_STR        
+        
+                        
+                            
+                                      
+                                          
+                                              
+                                                        
+                                                          
+                                                                          
+                                                                                  
+                                                                                                  
+                                                                                                  
+                                                                                                                            
+                                                                                                                                          
+                                                                                                        
+
+                    
+
+      
